@@ -68,6 +68,17 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
 .seg button.sel{background:var(--blue);color:#fff;font-weight:600}
 .stats b{color:var(--blue)}
 .note{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.5}
+.guide{margin-top:14px;padding:10px 12px 12px;background:#ffffff99;border:2px solid #10284a1f;border-radius:18px}
+.ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ghead span{font-size:14px;font-weight:600;color:var(--mute)}
+.gnav{display:flex;gap:6px}.gnav button{min-height:34px;width:34px;border-radius:50%;background:var(--paper);border:2px solid #10284a33;color:var(--navy);font-size:20px;line-height:1;padding:0}
+.gstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.gstrip::-webkit-scrollbar{display:none}
+.gcard{flex:0 0 auto;scroll-snap-align:start;height:112px;padding:3px;background:var(--paper);border:1px solid #10284a22;border-radius:12px;min-height:0;opacity:.92;transition:opacity .2s}
+.gcard:hover,.gcard:focus-visible{opacity:1}
+.gcard img{height:100%;width:auto;display:block;border-radius:9px}
+#glb .gl-img{width:auto;height:auto;border-radius:14px;background:#fff;display:block;margin:0 auto 12px}
+#glb .gl-cap{color:#fff;font-size:15px;margin:0 0 12px}
 .spons{background:var(--paper);border-top:3px solid var(--navy);display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:12px 22px;margin-top:4px}
 .spons span{font-size:13px;color:var(--mute);font-weight:600}
 .spons img{width:auto;display:block}.sp-north{height:40px}.sp-sportek{height:26px}
@@ -77,7 +88,6 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
     <img class="logo" src="wordmark.png" alt="Play PLANK" width="700" height="312">
     <div class="tools">
       <button class="fsb" id="fsHome">เต็มจอ</button>
-      <button class="ghost" id="flipHome">หมุนจอ 180°</button>
       <button class="ghost" id="goCal">ปรับเทียบบอร์ด</button>
     </div>
   </div>
@@ -107,7 +117,11 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
     <div><div class="lbl">ความไวการเอียง</div><div class="row seg" id="sensSeg"></div></div>
     <div><div class="lbl">ตัวเลือก</div><div class="row seg"><button id="invBtn">สลับซ้าย–ขวา</button><button id="sndBtn">เสียง</button></div></div>
   </div>
-  <p class="note">วิธีเล่น: วางมือถือแนวนอน (ด้านยาวขวางลำตัว) ไว้กลางบอร์ด หน้าจอหงายขึ้น กด “ปรับเทียบบอร์ด” หนึ่งครั้ง แล้วเลือกเกม เข้าท่าแพลงก์แล้วเอียงบอร์ดซ้าย–ขวาเพื่อบังคับ ถ้าภาพกลับหัว กด “หมุนจอ 180°” ถ้าไม่มีเซนเซอร์ ใช้การลากนิ้วหรือปุ่มลูกศรแทน</p>
+  <p class="note">วิธีเล่น: วางมือถือแนวนอน (ด้านยาวขวางลำตัว) ไว้กลางบอร์ด หน้าจอหงายขึ้น กด “ปรับเทียบบอร์ด” หนึ่งครั้ง แล้วเลือกเกม เข้าท่าแพลงก์แล้วเอียงบอร์ดซ้าย–ขวาเพื่อบังคับ ถ้าภาพในเกมกลับหัว ให้กดปรับเทียบบอร์ดใหม่ ถ้าไม่มีเซนเซอร์ ใช้การลากนิ้วหรือปุ่มลูกศรแทน</p>
+  <section class="guide" aria-label="การใช้งานเครื่อง">
+    <div class="ghead"><span>การใช้งานเครื่อง Play Plank</span><div class="gnav"><button id="gPrev" aria-label="ภาพก่อนหน้า">‹</button><button id="gNext" aria-label="ภาพถัดไป">›</button></div></div>
+    <div class="gstrip" id="gStrip"><button class="gcard" data-i="1" aria-label="ดูภาพ: ใช้บอร์ดช่วยถนอมข้อศอกและข้อมือ"><img src="use-1-s.jpg" alt="ใช้บอร์ดช่วยถนอมข้อศอกและข้อมือ" width="240" height="240" loading="lazy"></button><button class="gcard" data-i="2" aria-label="ดูภาพ: ท่าที่เล่นได้: แพลงก์ ยกเข่าด้านข้าง เตะขาหลัง"><img src="use-2-s.jpg" alt="ท่าที่เล่นได้: แพลงก์ ยกเข่าด้านข้าง เตะขาหลัง" width="273" height="240" loading="lazy"></button><button class="gcard" data-i="3" aria-label="ดูภาพ: บอร์ดและช่องวางมือถือ"><img src="use-3-s.jpg" alt="บอร์ดและช่องวางมือถือ" width="251" height="240" loading="lazy"></button><button class="gcard" data-i="4" aria-label="ดูภาพ: กล้ามเนื้อที่ได้ใช้ขณะเล่น"><img src="use-4-s.jpg" alt="กล้ามเนื้อที่ได้ใช้ขณะเล่น" width="251" height="240" loading="lazy"></button><button class="gcard" data-i="5" aria-label="ดูภาพ: ท่าแพลงก์ศอกบนบอร์ด"><img src="use-5-s.jpg" alt="ท่าแพลงก์ศอกบนบอร์ด" width="586" height="240" loading="lazy"></button><button class="gcard" data-i="6" aria-label="ดูภาพ: สามท่าออกกำลังบนบอร์ด"><img src="use-6-s.jpg" alt="สามท่าออกกำลังบนบอร์ด" width="586" height="240" loading="lazy"></button></div>
+  </section>
 </div>
 <footer class="spons">
   <span>ผู้สนับสนุน</span>
@@ -165,7 +179,7 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
   <div class="hl"><img src="surf-half.png" alt="" class="hthumb" width="216" height="200"><div><span>คะแนน</span><b id="hScore">0</b><span id="hCombo"></span></div></div>
   <div class="r"><span>เวลา</span><b id="hTime">60</b><div class="btns"><button id="fsPlay">เต็มจอ</button><button id="pauseBtn">พัก</button></div></div>
 </div>
-<div class="over" id="pauseOv"><div><h2>พักก่อน</h2><div class="row" style="justify-content:center"><button class="btn" id="resBtn">เล่นต่อ</button><button class="ghost" id="flipPlay">หมุนจอ 180°</button><button class="ghost" id="quitBtn">ออก</button></div></div></div>
+<div class="over" id="pauseOv"><div><h2>พักก่อน</h2><div class="row" style="justify-content:center"><button class="btn" id="resBtn">เล่นต่อ</button><button class="ghost" id="quitBtn">ออก</button></div></div></div>
 </section>
 
 <section id="result" class="screen">
@@ -190,6 +204,11 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
 </div>
 </section>
 
+<div class="over" id="glb" style="z-index:6" aria-modal="true" role="dialog"><div style="width:100%">
+  <img class="gl-img" id="glImg" alt="">
+  <p class="gl-cap" id="glCap"></p>
+  <div class="row" style="justify-content:center"><button class="ghost" id="glPrev">‹ ก่อนหน้า</button><button class="btn" id="glClose">ปิด</button><button class="ghost" id="glNext">ถัดไป ›</button></div>
+</div></div>
 <div class="over" id="a2hs" style="z-index:5">
 <style>
 .sheet{background:var(--paper);color:var(--navy);border:3px solid var(--navy);box-shadow:0 6px 0 var(--navy);border-radius:22px;padding:18px 22px;max-width:620px;text-align:left;max-height:100%;overflow:auto}
@@ -237,8 +256,7 @@ let W=0,H=0,ROT=0;
 function osAngle(){let a=0;try{if(screen.orientation&&typeof screen.orientation.angle==='number')a=screen.orientation.angle;else if(typeof window.orientation==='number')a=window.orientation}catch(e){}return((a%360)+360)%360}
 function layout(){
   const vw=innerWidth,vh=innerHeight;let rot=0;
-  if(touchDevice){const a=osAngle();if(cal&&typeof cal.rot==='number')rot=cal.rot-a;else rot=vh>vw?90-a:0}
-  if(cfg.flip)rot+=180;
+  if(touchDevice){const a=osAngle(),onBoard=!!S||$('#cal').classList.contains('on');if(onBoard&&cal&&typeof cal.rot==='number')rot=cal.rot-a;else rot=vh>vw?90-a:0}
   rot=((rot%360)+360)%360;ROT=rot;const side=rot%180!==0;
   W=side?vh:vw;H=side?vw:vh;
   stage.style.width=W+'px';stage.style.height=H+'px';
@@ -248,8 +266,6 @@ function layout(){
 addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));
 try{screen.orientation&&screen.orientation.addEventListener('change',()=>setTimeout(layout,100))}catch(e){}
 function localX(e){const b=stage.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),t=-ROT*Math.PI/180;return dx*Math.cos(t)-dy*Math.sin(t)+W/2}
-function flip(){cfg.flip=!cfg.flip;store.set('cfg',cfg);layout()}
-$('#flipHome').onclick=flip;$('#flipPlay').onclick=flip;
 
 /* ---------- เต็มจอ ---------- */
 const fsOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)&&(document.fullscreenEnabled||document.webkitFullscreenEnabled);
@@ -298,7 +314,7 @@ let wake=null;
 async function keepAwake(on){try{if(on&&navigator.wakeLock)wake=await navigator.wakeLock.request('screen');else if(wake){wake.release();wake=null}}catch(e){}}
 
 /* ---------- หน้าหลัก ---------- */
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));layout()}
 function seg(el,opts,key,fmt){
   el.innerHTML=opts.map(o=>`<button data-v="${o}" class="${cfg[key]===o?'sel':''}">${fmt(o)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg[key]=Number(b.dataset.v);store.set('cfg',cfg);seg(el,opts,key,fmt)};
@@ -343,10 +359,10 @@ $('#cGo').onclick=async()=>{
       const db=l.beta-zero.beta,dg=l.gamma-zero.gamma,axis=Math.abs(db)>Math.abs(dg)?'beta':'gamma',d=axis==='beta'?db:dg;
       if(Math.abs(d)<3){calStep=1;calUI('เอียงน้อยเกินไป','ลองเอียงบอร์ดไปทางซ้ายให้มากขึ้น แล้วค้างไว้','ลองอีกครั้ง');return}
       const rot=axis==='beta'?(d<0?90:270):(cal&&typeof cal.rot==='number'?cal.rot:90);
-      cal={axis,zero,sign:d<0?1:-1,range:Math.max(5,Math.abs(d)*.8),rot};store.set('cal',cal);usedTouch=false;cfg.flip=false;store.set('cfg',cfg);layout();beep(880);
+      cal={axis,zero,sign:d<0?1:-1,range:Math.max(5,Math.abs(d)*.8),rot};store.set('cal',cal);usedTouch=false;layout();beep(880);
       calStep=2;
       if(axis==='gamma')calUI('ปรับเทียบแล้ว แต่มือถือวางแนวตั้ง','แนะนำให้วางมือถือแนวนอน (ด้านยาวขวางลำตัว) แล้วปรับเทียบใหม่ ภาพเกมจะได้หันถูกด้าน','เสร็จสิ้น');
-      else calUI('เรียบร้อย!','ภาพหมุนให้ตรงกับคุณแล้ว ลองเอียงซ้าย–ขวา ลูกบอลควรเคลื่อนตาม ถ้าภาพกลับหัวให้กด “หมุนจอ 180°”','เสร็จสิ้น');
+      else calUI('เรียบร้อย!','ภาพหมุนให้ตรงกับคุณแล้ว ลองเอียงซ้าย–ขวา ลูกบอลควรเคลื่อนตาม ถ้าภาพกลับหัว ให้หมุนมือถือบนบอร์ดแล้วปรับเทียบใหม่','เสร็จสิ้น');
     }),900);
   }else{clearInterval(liveTimer);renderHome();show('home')}
 };
@@ -373,17 +389,17 @@ const FRT=new Image();FRT.src='fruits.png';const BOMB=new Image();BOMB.src='bomb
 const SURF={};for(const k of['rider','thumb']){const im=new Image();im.src='surf-'+k+'.png';SURF[k]=im}
 const imgOK=im=>im.complete&&im.naturalWidth>0;
 const HOLD={};for(const k of['lift','shock']){const im=new Image();im.src='hold-'+k+'.png';HOLD[k]=im}
-function riderSize(){const h=Math.min(H*.42,170);return{h,w:h*280/400}}
-function mascotSize(){const h=Math.min(H*.46,190);return{h,w:h*520/380}}
+function riderSize(){const h=Math.min(H*.28,113);return{h,w:h*280/400}}
+function mascotSize(){const h=Math.min(H*.31,127);return{h,w:h*520/380}}
 const GAMES={
  fruit:{
   init(){S.cry=0;S.bump=0},
-  step(dt,p){const M=mascotSize(),half=M.w*.34;
+  step(dt,p){const M=mascotSize(),rim=M.w*.376,rimX=M.w*.006;
    const tx=W/2+S.v*(W/2-M.w*.08);S.px+=(tx-S.px)*Math.min(1,dt*14);
    S.cry=Math.max(0,S.cry-dt);S.bump=Math.max(0,S.bump-dt);
-   S.spawn-=dt;if(S.spawn<=0){S.spawn=.9-.45*p;const bomb=Math.random()<.15+.1*p;S.items.push({x:rnd(36,W-36),y:-30,vy:H*(.38+.35*p)*rnd(.85,1.15),bomb,f:Math.random()*9|0,r:rnd(24,29)*Math.min(1,H/390),rot:rnd(-.3,.3),spin:rnd(-1.6,1.6)})}
+   S.spawn-=dt;if(S.spawn<=0){S.spawn=.9-.45*p;const bomb=Math.random()<.15+.1*p;S.items.push({x:rnd(36,W-36),y:-30,vy:H*(.38+.35*p)*rnd(.85,1.15),bomb,f:Math.random()*9|0,r:rnd(19,23)*Math.min(1,H/390),rot:rnd(-.3,.3),spin:rnd(-1.6,1.6)})}
    const top=H-M.h;for(const it of S.items){it.y+=it.vy*dt;it.rot+=it.spin*dt;
-    if(!it.done&&it.y>top-6&&it.y<top+30&&Math.abs(it.x-S.px)<half){it.done=true;
+    if(!it.done&&it.y+it.r*.6>top&&it.y<top+M.h*.2&&Math.abs(it.x-(S.px+rimX))<rim+it.r*.6){it.done=true;
      if(it.bomb){S.score=Math.max(0,S.score-30);S.combo=0;S.shake=.4;S.cry=1.3;beep(120,.3,'sawtooth');pop(it.x,top-56,'-30','#e5533d')}
      else{S.combo++;S.bump=.15;const g=10+Math.min(20,S.combo*2);S.score+=g;beep(520+S.combo*30);pop(it.x,top-20,'+'+g,'#ffd166')}}
     if(!it.done&&it.y>H+30){it.done=true;if(!it.bomb)S.combo=0}}
@@ -418,7 +434,7 @@ const GAMES={
  surf:{
   init(){S.wave=0;S.combo=1;S.wob=0;S.drops=[]},
   step(dt,p){follow(dt);const sp=H*(.42+.35*p),R=riderSize(),py=H-R.h*.62;S.wave+=sp*dt;S.wob=Math.max(0,S.wob-dt);S.spawn-=dt;
-   if(S.spawn<=0){S.spawn=1.3-.5*p;const last=S.items.length?S.items[S.items.length-1].x:W/2;const x=clamp(last+rnd(-W*.35,W*.35),80,W-80);S.items.push({x,y:-20,w:Math.max(100,180-80*p)})}
+   if(S.spawn<=0){S.spawn=1.3-.5*p;const last=S.items.length?S.items[S.items.length-1].x:W/2;const x=clamp(last+rnd(-W*.35,W*.35),80,W-80);S.items.push({x,y:-20,w:Math.max(90,160-70*p)})}
    for(const g of S.items){g.y+=sp*dt;
     if(!g.done&&g.y>=py){g.done=true;if(Math.abs(S.px-g.x)<g.w/2){const s=10*S.combo;S.score+=s;S.combo=Math.min(10,S.combo+1);beep(500+S.combo*40);pop(g.x,py-R.h*.5,'+'+s,'#ffd166')}
      else{S.combo=1;S.wob=.9;beep(160,.25,'triangle');pop(S.px,py-R.h*.55,'พลาด','#e5533d');
@@ -443,7 +459,7 @@ const GAMES={
   draw(){cx.fillStyle='#10284a';cx.fillRect(0,0,W,H);const w=Math.min(W*.8,760),x0=(W-w)/2,y=H*.66;
    cx.fillStyle='#1f4472';cx.beginPath();cx.roundRect(x0,y-14,w,28,14);cx.fill();
    const zx=x0+w/2+(S.target||0)*w/2,zw=(S.zw||.28)*w;cx.fillStyle=S.inZ?'#94cc5f':'#94cc5f66';cx.beginPath();cx.roundRect(zx-zw/2,y-20,zw,40,14);cx.fill();
-   const bx=x0+w/2+S.v*w/2,inZ=S.cd>0||S.inZ,k=inZ?'lift':'shock',im=HOLD[k],h=Math.min(H*.42,165);
+   const bx=x0+w/2+S.v*w/2,inZ=S.cd>0||S.inZ,k=inZ?'lift':'shock',im=HOLD[k],h=Math.min(H*.28,110);
    if(imgOK(im)){const iw=h*im.naturalWidth/im.naturalHeight,ax=k==='lift'?.56:.5;const wob=inZ?0:Math.sin(performance.now()/60)*3;cx.drawImage(im,bx-iw*ax+wob,y+8-h,iw,h)}
    else{circle(bx,y,25,'#fff');circle(bx,y,20,'#3e8fc5')}
    cx.fillStyle='#ffffff';cx.beginPath();cx.moveTo(bx-8,y+22);cx.lineTo(bx+8,y+22);cx.lineTo(bx,y+12);cx.fill();
@@ -453,7 +469,7 @@ const GAMES={
 };
 
 function start(id){
-  layout();S={id,score:0,t:0,dur:cfg.dur,px:W/2,v:0,items:[],pops:[],spawn:.5,combo:0,shake:0,inv:0,cd:3.99,lastCd:4,paused:false};
+  S={};layout();S={id,score:0,t:0,dur:cfg.dur,px:W/2,v:0,items:[],pops:[],spawn:.5,combo:0,shake:0,inv:0,cd:3.99,lastCd:4,paused:false};
   GAMES[id].init&&GAMES[id].init();$('#play').classList.toggle('surf',id==='surf');show('play');$('#pauseOv').classList.remove('on');keepAwake(true);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 function loop(now){
@@ -485,6 +501,18 @@ function finish(){
   $('#again').onclick=()=>start(id);show('result');
 }
 $('#toHome').onclick=()=>{renderHome();show('home')};
+
+/* ---------- สไลด์การใช้งานเครื่อง ---------- */
+const gStrip=$('#gStrip'),gCards=[...gStrip.querySelectorAll('.gcard')];let gIdx=0,gHold=0,glI=1;
+function gGo(i){gIdx=(i+gCards.length)%gCards.length;gStrip.scrollTo({left:gCards[gIdx].offsetLeft-gStrip.offsetLeft,behavior:'smooth'})}
+$('#gPrev').onclick=()=>{gHold=Date.now();gGo(gIdx-1)};$('#gNext').onclick=()=>{gHold=Date.now();gGo(gIdx+1)};
+gStrip.addEventListener('pointerdown',()=>gHold=Date.now());gStrip.addEventListener('scroll',()=>{let b=0,d=1e9;gCards.forEach((c,k)=>{const x=Math.abs(c.offsetLeft-gStrip.offsetLeft-gStrip.scrollLeft);if(x<d){d=x;b=k}});gIdx=b},{passive:true});
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setInterval(()=>{if(reduce||Date.now()-gHold<8000||!$('#home').classList.contains('on')||$('#glb').classList.contains('on'))return;const end=gStrip.scrollLeft+gStrip.clientWidth>=gStrip.scrollWidth-4;gGo(end?0:gIdx+1)},3500);
+function glShow(i){glI=((i-1+6)%6)+1;const c=gCards[glI-1].querySelector('img');const gi=$('#glImg');gi.style.maxHeight=Math.round(H*.72)+'px';gi.style.maxWidth=Math.round(W*.9)+'px';gi.src='use-'+glI+'.jpg';$('#glImg').alt=c.alt;$('#glCap').textContent=c.alt;$('#glb').classList.add('on')}
+gCards.forEach(c=>c.onclick=()=>glShow(+c.dataset.i));
+$('#glPrev').onclick=()=>glShow(glI-1);$('#glNext').onclick=()=>glShow(glI+1);$('#glClose').onclick=()=>$('#glb').classList.remove('on');
+$('#glb').addEventListener('click',e=>{if(e.target.id==='glb')$('#glb').classList.remove('on')});
 
 layout();renderHome();
 if(isIOS&&!isStandalone()&&!store.get('a2hs',0))setTimeout(showA2HS,600);
