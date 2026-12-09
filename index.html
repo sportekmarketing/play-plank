@@ -426,7 +426,7 @@ const GAMES={
    S.score+=dt*3;S.shock=Math.max(0,S.shock-dt);S.bump=Math.max(0,S.bump-dt);S.spawn-=dt;
    if(S.spawn<=0){S.spawn=1.05-.4*p;const good=Math.random()<.45,r=rnd(19,23)*Math.min(1,H/390),sp=H*(.22+.2*p)*rnd(.85,1.15),side=Math.random()*4|0;let x,y,vx,vy;
     if(side<2){x=rnd(r,W-r);y=side?H+r*1.4:-r*1.4;vx=rnd(-.15,.15)*sp;vy=side?-sp:sp}
-    else{x=side===2?-r*1.4:W+r*1.4;y=rnd(H*.08,H*.92);const txx=rnd(W*.2,W*.8),ty=H/2,d=Math.hypot(txx-x,ty-y),s2=sp*1.1;vx=(txx-x)/d*s2;vy=(ty-y)/d*s2}
+    else{const dx=side===2?1:-1,sy=Math.random()<.5?1:-1,th=rnd(50,65)*Math.PI/180,ux=dx*Math.cos(th),uy=sy*Math.sin(th),xc=rnd(W*.15,W*.85),yc=H/2,mg=r*1.5,tx=(xc-(dx>0?-mg:W+mg))/ux,ty=(yc-(sy>0?-mg:H+mg))/uy,t=Math.min(tx,ty),s2=sp*1.1;x=xc-ux*t;y=yc-uy*t;vx=ux*s2;vy=uy*s2}
     S.items.push({x,y,vx,vy,r,good,f:good?Math.random()*4|0:Math.random()*6|0,rot:rnd(0,6),spin:rnd(-1.5,1.5)})}
    const cy=H/2;for(const m of S.items){m.x+=m.vx*dt;m.y+=m.vy*dt;m.rot+=m.spin*dt;
     if(!m.done&&Math.abs(m.x-S.px)<M.w*.34+m.r*.5&&Math.abs(m.y-cy)<M.h*.42+m.r*.5){
