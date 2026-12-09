@@ -48,6 +48,8 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
 .wrap{max-width:1100px;width:100%;margin:0 auto;padding:12px 22px 14px;flex:1 0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{display:block;height:62px;width:auto}
+.brand{display:flex;align-items:flex-end;gap:6px}
+.ver{font-size:12px;font-weight:600;color:var(--mute);opacity:.8;margin-bottom:4px}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .tools button{padding:6px 14px;font-size:15px}
 .fsb{background:var(--green);color:var(--navy);font-weight:800;border:3px solid var(--navy);border-radius:16px;box-shadow:0 4px 0 var(--navy)}
@@ -85,7 +87,7 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
 </style>
 <div class="wrap">
   <div class="top">
-    <img class="logo" src="wordmark.png" alt="Play PLANK" width="700" height="312">
+    <div class="brand"><img class="logo" src="wordmark.png" alt="Play PLANK" width="700" height="312"><span class="ver">v1.0</span></div>
     <div class="tools">
       <button class="fsb" id="fsHome">เต็มจอ</button>
       <button class="ghost" id="goCal">ปรับเทียบบอร์ด</button>
@@ -98,9 +100,9 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
       <svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="120" fill="#7cc6d6"/><rect y="96" width="240" height="24" fill="#5aa469"/><svg x="40" y="14" width="30" height="30" viewBox="0 0 128 128"><image href="fruits.png" width="1152" height="128"/></svg><svg x="138" y="4" width="28" height="28" viewBox="128 0 128 128"><image href="fruits.png" width="1152" height="128"/></svg><svg x="186" y="40" width="28" height="28" viewBox="640 0 128 128"><image href="fruits.png" width="1152" height="128"/></svg><image href="bomb.png" x="190" y="4" width="30" height="30"/><image href="mascot-happy.png" x="62" y="34" width="120" height="88"/></svg>
       <b>เก็บผลไม้</b><small>ช่วยหนุ่ม North รับผลไม้ หลบระเบิด</small><em data-best="fruit"></em>
     </button>
-    <button class="game" data-g="meteor">
-      <svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="120" fill="#10284a"/><circle cx="30" cy="20" r="1.5" fill="#fff"/><circle cx="200" cy="30" r="1.5" fill="#fff"/><circle cx="120" cy="12" r="1.5" fill="#fff"/><circle cx="70" cy="40" r="16" fill="#8a6b5a"/><circle cx="64" cy="36" r="4" fill="#6b4f40"/><circle cx="180" cy="60" r="11" fill="#8a6b5a"/><path d="M150 20l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffd166"/><path d="M120 76l16 30h-32z" fill="#3e8fc5" stroke="#fff" stroke-width="2"/><circle cx="120" cy="94" r="5" fill="#94cc5f"/><path d="M112 106l8 12 8-12z" fill="#ffd166"/></svg>
-      <b>หลบอุกกาบาต</b><small>บังคับยานหลบหิน เก็บดาว</small><em data-best="meteor"></em>
+    <button class="game" data-g="food">
+      <svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="120" fill="#10284a"/><circle cx="20" cy="20" r="1.5" fill="#fff"/><circle cx="120" cy="10" r="1.5" fill="#fff"/><circle cx="220" cy="100" r="1.5" fill="#fff"/><circle cx="60" cy="100" r="1.5" fill="#fff"/><svg x="30" y="10" width="34" height="34" viewBox="0 0 128 128"><image href="protein.png" width="512" height="128"/></svg><svg x="176" y="6" width="30" height="30" viewBox="128 0 128 128"><image href="protein.png" width="512" height="128"/></svg><svg x="190" y="52" width="28" height="28" viewBox="384 0 128 128"><image href="junk.png" width="768" height="128"/></svg><image href="eat-happy.png" x="72" y="30" width="96" height="90"/></svg>
+      <b>กินอาหาร</b><small>ลอยในอวกาศ เก็บอาหาร หลบขยะ</small><em data-best="food"></em>
     </button>
     <button class="game" data-g="surf">
       <svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="120" fill="#1f8fa6"/><path d="M0 30q30-10 60 0t60 0 60 0 60 0M0 70q30-10 60 0t60 0 60 0 60 0" stroke="#5fc3d3" stroke-width="5" fill="none"/><circle cx="70" cy="40" r="8" fill="#e63946"/><circle cx="150" cy="40" r="8" fill="#e63946"/><rect x="66" y="38" width="8" height="3" fill="#fff"/><rect x="146" y="38" width="8" height="3" fill="#fff"/><image href="surf-rider.png" x="92" y="56" width="44" height="63"/></svg>
@@ -115,7 +117,7 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
   <div class="opts">
     <div><div class="lbl">ระยะเวลาต่อเกม</div><div class="row seg" id="durSeg"></div></div>
     <div><div class="lbl">ความไวการเอียง</div><div class="row seg" id="sensSeg"></div></div>
-    <div><div class="lbl">ตัวเลือก</div><div class="row seg"><button id="invBtn">สลับซ้าย–ขวา</button><button id="sndBtn">เสียง</button></div></div>
+    <div><div class="lbl">ตัวเลือก</div><div class="row seg"><button id="sndBtn">เสียง</button></div></div>
   </div>
   <p class="note">วิธีเล่น: วางมือถือแนวนอน (ด้านยาวขวางลำตัว) ไว้กลางบอร์ด หน้าจอหงายขึ้น กด “ปรับเทียบบอร์ด” หนึ่งครั้ง แล้วเลือกเกม เข้าท่าแพลงก์แล้วเอียงบอร์ดซ้าย–ขวาเพื่อบังคับ ถ้าภาพในเกมกลับหัว ให้กดปรับเทียบบอร์ดใหม่ ถ้าไม่มีเซนเซอร์ ใช้การลากนิ้วหรือปุ่มลูกศรแทน</p>
   <section class="guide" aria-label="การใช้งานเครื่อง">
@@ -237,7 +239,7 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
 {
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem('pp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pp_'+k,JSON.stringify(v))}catch(e){}}};
-const NAMES={fruit:'เก็บผลไม้',meteor:'หลบอุกกาบาต',surf:'โต้คลื่น',hold:'ทรงตัวตามเป้า'};
+const NAMES={fruit:'เก็บผลไม้',food:'กินอาหาร',surf:'โต้คลื่น',hold:'ทรงตัวตามเป้า'};
 let cfg=Object.assign({dur:60,sens:1,inv:false,sound:true,flip:false},store.get('cfg',{}));
 let cal=store.get('cal',null);
 let stats=Object.assign({best:{},total:0,sessions:0,days:[]},store.get('stats',{}));
@@ -302,7 +304,7 @@ if(typeof DeviceOrientationEvent!=='undefined'&&!needPerm)listen();
 function tiltRaw(){
   if(!cal||!hasMotion)return null;
   let d=raw[cal.axis]-cal.zero[cal.axis];if(d>180)d-=360;if(d<-180)d+=360;
-  let v=d*cal.sign/cal.range*cfg.sens;if(cfg.inv)v=-v;return clamp(v,-1,1);
+  let v=d*cal.sign/cal.range*cfg.sens;return clamp(v,-1,1);
 }
 function tilt(){const t=tiltRaw();if(t!==null&&!usedTouch)return t;return clamp(manual,-1,1)}
 
@@ -323,7 +325,7 @@ function streak(){const s=new Set(stats.days);let n=0,o=s.has(today())?0:1;while
 function renderHome(){
   seg($('#durSeg'),[30,60,90,120],'dur',v=>v+' วิ');
   seg($('#sensSeg'),[.7,1,1.4],'sens',v=>({0.7:'นุ่ม',1:'ปกติ',1.4:'ไว'})[v]);
-  $('#invBtn').classList.toggle('sel',cfg.inv);$('#sndBtn').classList.toggle('sel',cfg.sound);
+  $('#sndBtn').classList.toggle('sel',cfg.sound);
   $('#sndBtn').textContent=cfg.sound?'เสียง: เปิด':'เสียง: ปิด';
   const ok=!!cal;$('#sDot').classList.toggle('ok',ok);
   $('#sTxt').textContent=ok?'ปรับเทียบบอร์ดแล้ว พร้อมเล่น':'ยังไม่ได้ปรับเทียบ (ตอนนี้ใช้การลากนิ้ว)';
@@ -331,7 +333,6 @@ function renderHome(){
   $('#stTotal').textContent=(stats.total/60).toFixed(1);$('#stSes').textContent=stats.sessions;$('#stStreak').textContent=streak();
   fsLabel();
 }
-$('#invBtn').onclick=()=>{cfg.inv=!cfg.inv;store.set('cfg',cfg);renderHome()};
 $('#sndBtn').onclick=()=>{cfg.sound=!cfg.sound;store.set('cfg',cfg);renderHome()};
 document.querySelectorAll('.game').forEach(b=>b.onclick=()=>{audio();if(!cal&&needPerm)askMotion();start(b.dataset.g)});
 
@@ -380,7 +381,7 @@ function txt(t,x,y,size,c,al='center'){cx.fillStyle=c;cx.font=`800 ${size}px Kan
 function star(x,y,r,c){cx.fillStyle=c;cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.fill()}
 function pop(x,y,t,c){S.pops.push({x,y,t,c,life:1})}
 function follow(dt){const tx=W/2+S.v*(W/2-60);S.px+=(tx-S.px)*Math.min(1,dt*14)}
-function meter(){const w=Math.min(280,W*.4),x=(W-w)/2,y=18;cx.fillStyle='#10284aaa';cx.fillRect(x,y-4,w,8);circle(x+w/2+S.v*w/2,y,9,'#10284a');circle(x+w/2+S.v*w/2,y,6,'#94cc5f')}
+function meter(){const w=Math.min(280,W*.4),x=(W-w)/2,y=18;cx.fillStyle='#7f9bb8aa';cx.fillRect(x,y-4,w,8);circle(x+w/2+S.v*w/2,y,9,'#10284a');circle(x+w/2+S.v*w/2,y,6,'#94cc5f')}
 
 const FRUITS=['#e63946','#f4a261','#8e5bd6','#7bd389','#ffd166'];
 const SPR={};for(const k of['happy','cry']){const im=new Image();im.src='mascot-'+k+'.png';SPR[k]=im}
@@ -388,6 +389,10 @@ const sprOK=k=>SPR[k].complete&&SPR[k].naturalWidth>0;
 const FRT=new Image();FRT.src='fruits.png';const BOMB=new Image();BOMB.src='bomb.png';
 const SURF={};for(const k of['rider','thumb']){const im=new Image();im.src='surf-'+k+'.png';SURF[k]=im}
 const imgOK=im=>im.complete&&im.naturalWidth>0;
+const EAT={};for(const k of['happy','shock']){const im=new Image();im.src='eat-'+k+'.png';EAT[k]=im}
+const JUNK=new Image();JUNK.src='junk.png';const PROT=new Image();PROT.src='protein.png';
+function eatSize(){const h=Math.min(H*.31,127);return{h,w:h*322/300}}
+
 const HOLD={};for(const k of['lift','shock']){const im=new Image();im.src='hold-'+k+'.png';HOLD[k]=im}
 function riderSize(){const h=Math.min(H*.28,113);return{h,w:h*280/400}}
 function mascotSize(){const h=Math.min(H*.31,127);return{h,w:h*520/380}}
@@ -415,21 +420,30 @@ const GAMES={
     cx.restore()}
    if(S.cry>0){txt('โอ๊ย!',S.px,y-14,30,'#e5533d')}}
  },
- meteor:{
-  init(){S.stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:rnd(.5,2)}))},
-  step(dt,p){follow(dt);S.score+=dt*4;S.inv=Math.max(0,S.inv-dt);S.spawn-=dt;
-   if(S.spawn<=0){S.spawn=.6-.35*p;const isStar=Math.random()<.22;S.items.push({x:rnd(30,W-30),y:-40,vy:H*(.4+.4*p)*rnd(.8,1.2),r:isStar?15:rnd(16,30),isStar})}
-   const sy=H-70;for(const m of S.items){m.y+=m.vy*dt;
-    if(!m.done&&Math.hypot(m.x-S.px,m.y-sy)<m.r+18){
-     if(m.isStar){m.done=true;S.score+=15;S.combo++;beep(900);pop(m.x,m.y,'+15','#ffd166')}
-     else if(!S.inv){m.done=true;S.score=Math.max(0,S.score-20);S.inv=1.2;S.shake=.4;S.combo=0;beep(110,.35,'sawtooth');pop(m.x,m.y,'-20','#ff7a45')}}
-    if(m.y>H+50)m.done=true}
-   S.items=S.items.filter(m=>!m.done);for(const s of S.stars){s.y+=dt*.05*s.s;if(s.y>1)s.y=0}},
-  draw(){cx.fillStyle='#10284a';cx.fillRect(0,0,W,H);for(const s of S.stars)circle(s.x*W,s.y*H,s.s,'#ffffffaa');
-   for(const m of S.items){if(m.isStar){star(m.x,m.y,m.r,'#ffd166')}else{circle(m.x,m.y,m.r,'#8a6b5a');circle(m.x-m.r*.3,m.y-m.r*.2,m.r*.25,'#6b4f40');circle(m.x+m.r*.35,m.y+m.r*.3,m.r*.18,'#6b4f40')}}
-   const x=S.px,y=H-70;if(S.inv&&(S.inv*10|0)%2)return;
-   cx.fillStyle=Math.random()<.5?'#ffd166':'#ff7a45';cx.beginPath();cx.moveTo(x-9,y+20);cx.lineTo(x,y+32+Math.random()*8);cx.lineTo(x+9,y+20);cx.fill();
-   cx.fillStyle='#3e8fc5';cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(x,y-26);cx.lineTo(x+22,y+22);cx.lineTo(x-22,y+22);cx.closePath();cx.fill();cx.stroke();circle(x,y+2,6,'#94cc5f')}
+ food:{
+  init(){S.shock=0;S.bump=0;S.stars=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),s:rnd(.5,2),tw:rnd(0,6)}))},
+  step(dt,p){const M=eatSize();const tx=W/2+S.v*(W/2-M.w*.4);S.px+=(tx-S.px)*Math.min(1,dt*12);
+   S.score+=dt*3;S.shock=Math.max(0,S.shock-dt);S.bump=Math.max(0,S.bump-dt);S.spawn-=dt;
+   if(S.spawn<=0){S.spawn=1.05-.4*p;const good=Math.random()<.45,r=rnd(19,23)*Math.min(1,H/390),sp=H*(.22+.2*p)*rnd(.85,1.15),side=Math.random()*4|0;let x,y,vx,vy;
+    if(side<2){x=rnd(r,W-r);y=side?H+r*1.4:-r*1.4;vx=rnd(-.15,.15)*sp;vy=side?-sp:sp}
+    else{x=side===2?-r*1.4:W+r*1.4;y=rnd(H*.08,H*.92);const txx=rnd(W*.2,W*.8),ty=H/2,d=Math.hypot(txx-x,ty-y),s2=sp*1.1;vx=(txx-x)/d*s2;vy=(ty-y)/d*s2}
+    S.items.push({x,y,vx,vy,r,good,f:good?Math.random()*4|0:Math.random()*6|0,rot:rnd(0,6),spin:rnd(-1.5,1.5)})}
+   const cy=H/2;for(const m of S.items){m.x+=m.vx*dt;m.y+=m.vy*dt;m.rot+=m.spin*dt;
+    if(!m.done&&Math.abs(m.x-S.px)<M.w*.34+m.r*.5&&Math.abs(m.y-cy)<M.h*.42+m.r*.5){
+     if(m.good){m.done=true;S.combo++;S.bump=.2;const g=15+Math.min(15,S.combo);S.score+=g;beep(760+S.combo*25);pop(m.x,m.y-20,'+'+g,'#94cc5f')}
+     else if(!S.shock){m.done=true;S.score=Math.max(0,S.score-20);S.shock=1.2;S.shake=.3;S.combo=0;beep(110,.35,'sawtooth');pop(m.x,m.y-20,'-20','#ff7a6b')}}
+    if(m.x<-90||m.x>W+90||m.y<-90||m.y>H+90)m.done=true}
+   S.items=S.items.filter(m=>!m.done);for(const st of S.stars){st.x-=dt*.006*st.s;if(st.x<0)st.x=1}},
+  draw(){cx.fillStyle='#10284a';cx.fillRect(0,0,W,H);const tm=performance.now()/1000;
+   for(const st of S.stars){cx.globalAlpha=.45+.45*Math.sin(tm*2+st.tw);circle(st.x*W,st.y*H,st.s,'#ffffff')}cx.globalAlpha=1;
+   cx.fillStyle='#3e8fc522';cx.beginPath();cx.arc(W*.85,H*.2,Math.min(W,H)*.14,0,7);cx.fill();
+   const M=eatSize(),k=S.shock>0?'shock':'happy',im=EAT[k],bob=Math.sin(tm*2)*5,y=H/2-M.h/2+bob-(S.bump>0?5:0);
+   cx.fillStyle='#74bbe322';cx.beginPath();cx.ellipse(S.px,H/2+bob,M.w*.62,M.h*.6,0,0,7);cx.fill();
+   if(imgOK(im)){cx.save();cx.translate(S.px,y+M.h/2);cx.rotate(Math.sin(tm*1.3)*.05+(S.shock>0?Math.sin(tm*30)*.06:0));cx.drawImage(im,-M.w/2,-M.h/2,M.w,M.h);cx.restore()}
+   for(const m of S.items){cx.save();cx.translate(m.x,m.y);cx.rotate(m.rot);const r=m.r,sh=m.good?PROT:JUNK;
+    if(m.good){cx.fillStyle='#94cc5f';cx.beginPath();cx.arc(0,0,r*1.4,0,7);cx.fill();cx.strokeStyle='#ffffff';cx.lineWidth=3;cx.stroke()}else{cx.fillStyle='#ff7a6b33';cx.beginPath();cx.arc(0,0,r*1.35,0,7);cx.fill()}
+    if(imgOK(sh))cx.drawImage(sh,m.f*128,0,128,128,-r*1.2,-r*1.2,r*2.4,r*2.4);else circle(0,0,r,m.good?'#e08a2e':'#555');cx.restore()}
+   if(S.shock>0)txt('แหวะ!',S.px,y-6,26,'#ff7a6b')}
  },
  surf:{
   init(){S.wave=0;S.combo=1;S.wob=0;S.drops=[]},
@@ -469,7 +483,7 @@ const GAMES={
 };
 
 function start(id){
-  S={};layout();S={id,score:0,t:0,dur:cfg.dur,px:W/2,v:0,items:[],pops:[],spawn:.5,combo:0,shake:0,inv:0,cd:3.99,lastCd:4,paused:false};
+  S={};layout();S={id,score:0,t:0,dur:cfg.dur,px:W/2,v:0,items:[],pops:[],spawn:.5,combo:0,shake:0,inv:0,cd:5,lastCd:6,paused:false};
   GAMES[id].init&&GAMES[id].init();$('#play').classList.toggle('surf',id==='surf');show('play');$('#pauseOv').classList.remove('on');keepAwake(true);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 function loop(now){
@@ -477,18 +491,33 @@ function loop(now){
   if(keyDir)manual=clamp(manual+keyDir*dt*3,-1,1);
   S.v+=(tilt()-S.v)*Math.min(1,dt*18);const game=GAMES[S.id];
   if(!S.paused){
-    if(S.cd>0){S.cd-=dt;const c=Math.ceil(S.cd);if(c!==S.lastCd){S.lastCd=c;c>0?beep(440,.15):beep(880,.3)}if(S.id!=='hold'&&S.id!=='fruit')follow(dt);if(S.id==='fruit')S.px+=(W/2+S.v*(W/2-mascotSize().w*.08)-S.px)*Math.min(1,dt*14)}
+    if(S.cd>0){S.cd-=dt;const c=Math.ceil(S.cd);if(c!==S.lastCd){S.lastCd=c;c>0?beep(440,.15):beep(880,.3)}if(S.id==='surf')follow(dt);if(S.id==='food')S.px+=(W/2+S.v*(W/2-eatSize().w*.4)-S.px)*Math.min(1,dt*12);if(S.id==='fruit')S.px+=(W/2+S.v*(W/2-mascotSize().w*.08)-S.px)*Math.min(1,dt*14)}
     else{S.t+=dt;game.step(dt,Math.min(1,S.t/S.dur));if(S.t>=S.dur){finish();return}}
     S.shake=Math.max(0,S.shake-dt);for(const p of S.pops){p.y-=40*dt;p.life-=dt}S.pops=S.pops.filter(p=>p.life>0);
   }
   cx.save();if(S.shake)cx.translate(rnd(-8,8)*S.shake*2,rnd(-8,8)*S.shake*2);game.draw();cx.restore();
   for(const p of S.pops){cx.globalAlpha=Math.max(0,p.life);txt(p.t,p.x,p.y,26,p.c);cx.globalAlpha=1}
   if(S.id!=='hold')meter();
-  if(S.cd>0){cx.fillStyle='#10284aaa';cx.fillRect(0,0,W,H);const c=Math.ceil(S.cd);txt(c>0?String(c):'ลุย!',W/2,H/2+30,Math.min(140,H/3),'#94cc5f');if(S.id==='surf'&&imgOK(SURF.thumb)){const th=Math.min(H*.36,150),tw=th*228/360,fs=Math.min(140,H/3),bob=Math.sin(S.cd*Math.PI*2)*4;cx.drawImage(SURF.thumb,W/2+fs*.55,H/2+48-th+bob,tw,th)}txt('เข้าท่าแพลงก์ เตรียมพร้อม',W/2,H/2+78,20,'#ffffff')}
+  if(S.cd>0)drawCountdown(Math.ceil(S.cd));
   $('#hScore').textContent=Math.floor(S.score);$('#hTime').textContent=Math.ceil(S.dur-S.t);
   $('#hCombo').textContent=S.id==='surf'&&S.combo>1?'คอมโบ x'+S.combo:(S.id==='fruit'&&S.combo>2?'ต่อเนื่อง '+S.combo:'');
   raf=requestAnimationFrame(loop);
 }
+
+const MARK=new Image();MARK.src='mark.png';
+function cdNum(t,x,y,size){cx.font=`800 ${size}px Kanit,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=Math.max(6,size*.14);cx.strokeStyle='#10284a';cx.strokeText(t,x,y);cx.fillStyle='#ffffff';cx.fillText(t,x,y);cx.textBaseline='alphabetic'}
+function drawCountdown(c){const el=Math.min(1,(c-S.cd)/.38),t=el-1,eob=1+2.70158*t*t*t+1.70158*t*t,pop=.35+.65*eob;
+  cx.fillStyle='#eaf4fbf2';cx.fillRect(0,0,W,H);
+  if(S.id==='surf'&&imgOK(SURF.thumb)){
+    const th=Math.min(H*.58,240),tw=th*228/360,fs=Math.min(H*.46,200),ny=H*.48;
+    cx.save();cx.translate(W/2+fs*.2,ny+th*.04);cx.drawImage(SURF.thumb,-tw*.42,-th/2,tw,th);cx.restore();
+    cx.save();cx.translate(W/2-fs*.12,ny);cx.scale(pop,pop);cdNum(String(c),0,0,fs);cx.restore();
+  }else{
+    const LH=Math.min(H*.24,96),LW=LH*1186/1019,lx=W/2-LW/2,ly=H*.07;
+    if(imgOK(MARK)){cx.globalAlpha=.85;cx.drawImage(MARK,lx,ly,LW,LH);cx.globalAlpha=1}
+    cx.save();cx.translate(W/2,ly+LH+Math.min(H*.25,105));cx.scale(pop,pop);cdNum(String(c),0,0,Math.min(H*.46,200));cx.restore();
+  }
+  txt('เข้าท่าแพลงก์ เตรียมพร้อม',W/2,H*.95,Math.min(22,H/16),'#10284a')}
 function togglePause(){if(!S)return;S.paused=!S.paused;$('#pauseOv').classList.toggle('on',S.paused)}
 $('#pauseBtn').onclick=togglePause;$('#resBtn').onclick=togglePause;
 $('#quitBtn').onclick=()=>{S=null;cancelAnimationFrame(raf);keepAwake(false);renderHome();show('home')};
