@@ -417,15 +417,16 @@ const GAMES={
      if(it.bomb){S.score=Math.max(0,S.score-30);S.combo=0;S.shake=.4;S.cry=1.3;beep(120,.3,'sawtooth');pop(it.x,top-56,'-30','#e5533d')}
      else{S.combo++;S.bump=.15;const g=10+Math.min(20,S.combo*2);S.score+=g;beep(520+S.combo*30);pop(it.x,top-20,'+'+g,'#ffd166')}}
     if(!it.done&&it.y>H+30){it.done=true;if(!it.bomb)S.combo=0}}
-   S.items=S.items.filter(i=>!i.done);const nb=S.items.filter(i=>i.bomb&&i.y>-10).length;hissSet(nb?Math.min(.12,.07+.02*nb)*(.55+.9*Math.random()):0)},
+   S.items=S.items.filter(i=>!i.done);const nb=S.items.filter(i=>i.bomb&&i.y>-10).length;hissSet(nb?Math.min(.06,.035+.01*nb)*(.6+.8*Math.random()):0)},
   draw(){const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#74bbe3');g.addColorStop(1,'#cfe8f6');cx.fillStyle=g;cx.fillRect(0,0,W,H);
    cx.fillStyle='#94cc5f';cx.fillRect(0,H-30,W,30);cx.fillStyle='#10284a';cx.fillRect(0,H-30,W,3);
    const M=mascotSize(),k=S.cry>0?'cry':'happy',y=H-M.h-(S.bump>0?6:0);
    if(sprOK(k))cx.drawImage(SPR[k],S.px-M.w/2,y,M.w,M.h);
    else{cx.fillStyle='#c98b4a';cx.fillRect(S.px-M.w*.36,y,M.w*.72,M.h*.5)}
    for(const it of S.items){cx.save();cx.translate(it.x,it.y);cx.rotate(it.rot);const r=it.r;
-    if(it.bomb){const pu=.5+.5*Math.sin(performance.now()/90+it.x);cx.beginPath();cx.arc(0,0,r*1.42,0,7);cx.fillStyle=`rgba(229,83,61,${.16+.14*pu})`;cx.fill();cx.lineWidth=3+2*pu;cx.strokeStyle='#e5533d';cx.stroke();
+    if(it.bomb){const pu=.5+.5*Math.sin(performance.now()/90+it.x);
      if(imgOK(BOMB))cx.drawImage(BOMB,-r*1.15,-r*1.15,r*2.3,r*2.3);else circle(0,0,r,'#222');
+     cx.beginPath();cx.arc(-r*.09,r*.28,r*.81+1,0,7);cx.lineWidth=2+.8*pu;cx.strokeStyle=`rgba(229,40,30,${.75+.25*pu})`;cx.stroke();
      const sx=r*.65,sy=-r*.75,sr=r*(.35+.25*Math.random()),sg=cx.createRadialGradient(sx,sy,0,sx,sy,sr);sg.addColorStop(0,'#fffbe0');sg.addColorStop(.35,'#ffd166cc');sg.addColorStop(1,'#ff7a0000');cx.fillStyle=sg;cx.beginPath();cx.arc(sx,sy,sr,0,7);cx.fill()}
     else{if(imgOK(FRT))cx.drawImage(FRT,it.f*128,0,128,128,-r*1.1,-r*1.1,r*2.2,r*2.2);else circle(0,0,r,'#e63946')}
     cx.restore()}
