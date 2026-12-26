@@ -318,6 +318,8 @@ function tilt(){const t=tiltRaw();if(t!==null&&!usedTouch)return t;return clamp(
 /* ---------- เสียง ---------- */
 let ac=null;
 function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+let hs=null;
+function hissSet(v){if(!ac||(!hs&&v<=0))return;try{if(!hs){const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const src=ac.createBufferSource();src.buffer=b;src.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=5200;bp.Q.value=.7;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=ac.createGain();g.gain.value=0;src.connect(hp).connect(bp).connect(g).connect(ac.destination);src.start();hs={g}}hs.g.gain.setTargetAtTime(cfg.sound?v:0,ac.currentTime,.04)}catch(e){}}
 function beep(f,d=.12,type='sine',vol=.18){if(!cfg.sound||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 let wake=null;
 async function keepAwake(on){try{if(on&&navigator.wakeLock)wake=await navigator.wakeLock.request('screen');else if(wake){wake.release();wake=null}}catch(e){}}
@@ -381,7 +383,7 @@ function pointer(e){usedTouch=true;manual=(localX(e)/W)*2-1}
 cv.addEventListener('pointerdown',pointer);cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType!=='mouse')pointer(e)});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a'){keyDir=-1;usedTouch=true}if(e.key==='ArrowRight'||e.key==='d'){keyDir=1;usedTouch=true}if(e.key===' '&&S)togglePause()});
 addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))keyDir=0});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.paused)togglePause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hissSet(0);if(S&&!S.paused)togglePause()}});
 
 function circle(x,y,r,c){cx.fillStyle=c;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
 function txt(t,x,y,size,c,al='center'){cx.fillStyle=c;cx.font=`800 ${size}px Prompt,sans-serif`;cx.textAlign=al;cx.fillText(t,x,y)}
@@ -415,14 +417,16 @@ const GAMES={
      if(it.bomb){S.score=Math.max(0,S.score-30);S.combo=0;S.shake=.4;S.cry=1.3;beep(120,.3,'sawtooth');pop(it.x,top-56,'-30','#e5533d')}
      else{S.combo++;S.bump=.15;const g=10+Math.min(20,S.combo*2);S.score+=g;beep(520+S.combo*30);pop(it.x,top-20,'+'+g,'#ffd166')}}
     if(!it.done&&it.y>H+30){it.done=true;if(!it.bomb)S.combo=0}}
-   S.items=S.items.filter(i=>!i.done)},
+   S.items=S.items.filter(i=>!i.done);const nb=S.items.filter(i=>i.bomb&&i.y>-10).length;hissSet(nb?Math.min(.12,.07+.02*nb)*(.55+.9*Math.random()):0)},
   draw(){const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#74bbe3');g.addColorStop(1,'#cfe8f6');cx.fillStyle=g;cx.fillRect(0,0,W,H);
    cx.fillStyle='#94cc5f';cx.fillRect(0,H-30,W,30);cx.fillStyle='#10284a';cx.fillRect(0,H-30,W,3);
    const M=mascotSize(),k=S.cry>0?'cry':'happy',y=H-M.h-(S.bump>0?6:0);
    if(sprOK(k))cx.drawImage(SPR[k],S.px-M.w/2,y,M.w,M.h);
    else{cx.fillStyle='#c98b4a';cx.fillRect(S.px-M.w*.36,y,M.w*.72,M.h*.5)}
    for(const it of S.items){cx.save();cx.translate(it.x,it.y);cx.rotate(it.rot);const r=it.r;
-    if(it.bomb){if(imgOK(BOMB))cx.drawImage(BOMB,-r*1.15,-r*1.15,r*2.3,r*2.3);else circle(0,0,r,'#222')}
+    if(it.bomb){const pu=.5+.5*Math.sin(performance.now()/90+it.x);cx.beginPath();cx.arc(0,0,r*1.42,0,7);cx.fillStyle=`rgba(229,83,61,${.16+.14*pu})`;cx.fill();cx.lineWidth=3+2*pu;cx.strokeStyle='#e5533d';cx.stroke();
+     if(imgOK(BOMB))cx.drawImage(BOMB,-r*1.15,-r*1.15,r*2.3,r*2.3);else circle(0,0,r,'#222');
+     const sx=r*.65,sy=-r*.75,sr=r*(.35+.25*Math.random()),sg=cx.createRadialGradient(sx,sy,0,sx,sy,sr);sg.addColorStop(0,'#fffbe0');sg.addColorStop(.35,'#ffd166cc');sg.addColorStop(1,'#ff7a0000');cx.fillStyle=sg;cx.beginPath();cx.arc(sx,sy,sr,0,7);cx.fill()}
     else{if(imgOK(FRT))cx.drawImage(FRT,it.f*128,0,128,128,-r*1.1,-r*1.1,r*2.2,r*2.2);else circle(0,0,r,'#e63946')}
     cx.restore()}
    if(S.cry>0){txt('โอ๊ย!',S.px,y-14,30,'#e5533d')}}
@@ -495,7 +499,7 @@ function start(id){
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;if(!S)return;
   if(keyDir)manual=clamp(manual+keyDir*dt*3,-1,1);
-  S.v+=(tilt()-S.v)*Math.min(1,dt*18);const game=GAMES[S.id];
+  S.v+=(tilt()-S.v)*Math.min(1,dt*18);const game=GAMES[S.id];if(S.paused||S.cd>0||S.id!=='fruit')hissSet(0);
   if(!S.paused){
     if(S.cd>0){S.cd-=dt;const c=Math.ceil(S.cd);if(c!==S.lastCd){S.lastCd=c;c>0?beep(440,.15):beep(880,.3)}if(S.id==='surf')follow(dt);if(S.id==='food')S.px+=(W/2+S.v*(W/2-eatSize().w*.4)-S.px)*Math.min(1,dt*12);if(S.id==='fruit')S.px+=(W/2+S.v*(W/2-mascotSize().w*.08)-S.px)*Math.min(1,dt*14)}
     else{S.t+=dt;game.step(dt,Math.min(1,S.t/S.dur));if(S.t>=S.dur){finish();return}}
@@ -526,9 +530,9 @@ function drawCountdown(c){const el=Math.min(1,(c-S.cd)/.38),t=el-1,eob=1+2.70158
   txt('เข้าท่าแพลงก์ เตรียมพร้อม',W/2,H*.95,Math.min(22,H/16),'#10284a')}
 function togglePause(){if(!S)return;S.paused=!S.paused;$('#pauseOv').classList.toggle('on',S.paused)}
 $('#pauseBtn').onclick=togglePause;$('#resBtn').onclick=togglePause;
-$('#quitBtn').onclick=()=>{S=null;cancelAnimationFrame(raf);keepAwake(false);renderHome();show('home')};
+$('#quitBtn').onclick=()=>{hissSet(0);S=null;cancelAnimationFrame(raf);keepAwake(false);renderHome();show('home')};
 function finish(){
-  const id=S.id,sc=Math.floor(S.score),old=stats.best[id]||0,dur=S.dur,zone=S.zone;S=null;keepAwake(false);beep(660,.2);setTimeout(()=>beep(990,.35),200);
+  hissSet(0);const id=S.id,sc=Math.floor(S.score),old=stats.best[id]||0,dur=S.dur,zone=S.zone;S=null;keepAwake(false);beep(660,.2);setTimeout(()=>beep(990,.35),200);
   if(sc>old)stats.best[id]=sc;stats.total+=dur;stats.sessions++;if(!stats.days.includes(today()))stats.days.push(today());stats.days=stats.days.slice(-120);store.set('stats',stats);
   $('#rTitle').textContent=NAMES[id]+' จบแล้ว!';$('#rScore').textContent=sc;
   $('#rBest').innerHTML=sc>old?'<span class="new">สถิติใหม่!</span>':'สถิติสูงสุด '+old;
