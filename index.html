@@ -14,18 +14,18 @@
 <link rel="preload" as="image" href="wordmark.png">
 <title>Play Plank เกม</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: สนุก สดใส แบบสติกเกอร์ ตามโลโก้ Play Plank
    IDEA: สติกเกอร์ขอบกรมท่าหนาแบบเดียวกับโลโก้ วางบนพื้นฟ้าอ่อน
    PICTURE: โลโก้ + ภาพวาดเกมบนการ์ด และสนามเกมเต็มจอตอนเล่น
-   COLOUR/TYPE: กรมท่า #10284a + ฟ้า #3e8fc5 + เขียวมะนาว #94cc5f / Kanit
+   COLOUR/TYPE: กรมท่า #10284a + ฟ้า #3e8fc5 + เขียวมะนาว #94cc5f / Prompt
    LAYOUT: แนวนอนเสมอ: เลือกเกม > ปรับเทียบ > เล่นเต็มจอ > สรุปผล */
 :root{color-scheme:light;--bg:#eaf4fb;--paper:#fff;--navy:#10284a;--blue:#3e8fc5;--sky:#74bbe3;--green:#94cc5f;--ink:#10284a;--mute:#4a6688;--bad:#e5533d;
 --deep:#10284a;--card:#fff;--sun:#94cc5f;--coral:#3e8fc5;--good:#94cc5f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg)}
-body{color:var(--ink);font:16px/1.45 Kanit,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+body{color:var(--ink);font:16px/1.45 Prompt,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 #stage{position:fixed;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;background:var(--bg)}
 html,body{background:var(--navy)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px}
@@ -50,7 +50,11 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
 .logo{display:block;height:62px;width:auto}
 .brand{display:flex;align-items:flex-end;gap:6px}
 .ver{font-size:12px;font-weight:600;color:var(--mute);opacity:.8;margin-bottom:4px}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools{display:flex;gap:10px;align-items:flex-start}
+.calbox{display:flex;flex-direction:column;align-items:center;gap:5px}
+.calst{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.25;color:var(--mute);white-space:nowrap}
+.calst small{display:block;font-size:11px;opacity:.85}
+.calst .dot{width:10px;height:10px}
 .tools button{padding:6px 14px;font-size:15px}
 .fsb{background:var(--green);color:var(--navy);font-weight:800;border:3px solid var(--navy);border-radius:16px;box-shadow:0 4px 0 var(--navy)}
 .status{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
@@ -87,13 +91,16 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
 </style>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><img class="logo" src="wordmark.png" alt="Play PLANK" width="700" height="312"><span class="ver">v1.0</span></div>
+    <div class="brand"><img class="logo" src="wordmark.png" alt="Play PLANK" width="700" height="312"><span class="ver">v1.1</span></div>
     <div class="tools">
       <button class="fsb" id="fsHome">เต็มจอ</button>
-      <button class="ghost" id="goCal">ปรับเทียบบอร์ด</button>
+      <div class="calbox">
+        <button class="ghost" id="goCal">ปรับเทียบบอร์ด</button>
+        <div class="calst"><i class="dot" id="sDot"></i><span id="sTxt">ยังไม่ได้ปรับเทียบ</span></div>
+      </div>
     </div>
   </div>
-  <div class="status"><i class="dot" id="sDot"></i><span id="sTxt">ยังไม่ได้ปรับเทียบ</span><span class="stats">· แพลงก์รวม <b id="stTotal">0</b> นาที · <b id="stSes">0</b> รอบ · ติดต่อกัน <b id="stStreak">0</b> วัน</span></div>
+  <div class="status"><span class="stats">แพลงก์รวม <b id="stTotal">0</b> นาที · <b id="stSes">0</b> รอบ · ติดต่อกัน <b id="stStreak">0</b> วัน</span></div>
 
   <div class="games">
     <button class="game" data-g="fruit">
@@ -109,7 +116,7 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
       <b>โต้คลื่น</b><small>ลอดประตูทุ่น ต่อคอมโบ</small><em data-best="surf"></em>
     </button>
     <button class="game" data-g="hold">
-      <svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="120" fill="#10284a"/><rect x="30" y="98" width="180" height="14" rx="7" fill="#1f4472"/><rect x="96" y="96" width="60" height="18" rx="9" fill="#94cc5f"/><image href="hold-lift.png" x="72" y="14" width="114" height="80"/><text x="40" y="32" fill="#74bbe3" font-size="14" text-anchor="middle" font-family="Kanit,sans-serif">นิ่งไว้</text></svg>
+      <svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="120" fill="#10284a"/><rect x="30" y="98" width="180" height="14" rx="7" fill="#1f4472"/><rect x="96" y="96" width="60" height="18" rx="9" fill="#94cc5f"/><image href="hold-lift.png" x="72" y="14" width="114" height="80"/><text x="40" y="32" fill="#74bbe3" font-size="14" text-anchor="middle" font-family="Prompt,sans-serif">นิ่งไว้</text></svg>
       <b>ทรงตัวตามเป้า</b><small>พาหนุ่ม North ให้อยู่ในโซนเขียว</small><em data-best="hold"></em>
     </button>
   </div>
@@ -178,7 +185,7 @@ h1,h2{line-height:1.05;margin:0;text-wrap:balance}
 </style>
 <canvas id="cv"></canvas>
 <div class="hud">
-  <div class="hl"><img src="surf-half.png" alt="" class="hthumb" width="216" height="200"><div><span>คะแนน</span><b id="hScore">0</b><span id="hCombo"></span></div></div>
+  <div class="hl"><img src="surf-half.png" alt="" class="hthumb" width="204" height="200"><div><span>คะแนน</span><b id="hScore">0</b><span id="hCombo"></span></div></div>
   <div class="r"><span>เวลา</span><b id="hTime">60</b><div class="btns"><button id="fsPlay">เต็มจอ</button><button id="pauseBtn">พัก</button></div></div>
 </div>
 <div class="over" id="pauseOv"><div><h2>พักก่อน</h2><div class="row" style="justify-content:center"><button class="btn" id="resBtn">เล่นต่อ</button><button class="ghost" id="quitBtn">ออก</button></div></div></div>
@@ -328,7 +335,7 @@ function renderHome(){
   $('#sndBtn').classList.toggle('sel',cfg.sound);
   $('#sndBtn').textContent=cfg.sound?'เสียง: เปิด':'เสียง: ปิด';
   const ok=!!cal;$('#sDot').classList.toggle('ok',ok);
-  $('#sTxt').textContent=ok?'ปรับเทียบบอร์ดแล้ว พร้อมเล่น':'ยังไม่ได้ปรับเทียบ (ตอนนี้ใช้การลากนิ้ว)';
+  $('#sTxt').innerHTML=ok?'ปรับเทียบแล้ว พร้อมเล่น':'ยังไม่ได้ปรับเทียบ<small>ตอนนี้ใช้การลากนิ้ว</small>';
   document.querySelectorAll('[data-best]').forEach(e=>{const b=stats.best[e.dataset.best];e.textContent=b?'สถิติ '+b:'ยังไม่มีสถิติ'});
   $('#stTotal').textContent=(stats.total/60).toFixed(1);$('#stSes').textContent=stats.sessions;$('#stStreak').textContent=streak();
   fsLabel();
@@ -377,7 +384,7 @@ addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.ke
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.paused)togglePause()});
 
 function circle(x,y,r,c){cx.fillStyle=c;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
-function txt(t,x,y,size,c,al='center'){cx.fillStyle=c;cx.font=`800 ${size}px Kanit,sans-serif`;cx.textAlign=al;cx.fillText(t,x,y)}
+function txt(t,x,y,size,c,al='center'){cx.fillStyle=c;cx.font=`800 ${size}px Prompt,sans-serif`;cx.textAlign=al;cx.fillText(t,x,y)}
 function star(x,y,r,c){cx.fillStyle=c;cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.fill()}
 function pop(x,y,t,c){S.pops.push({x,y,t,c,life:1})}
 function follow(dt){const tx=W/2+S.v*(W/2-60);S.px+=(tx-S.px)*Math.min(1,dt*14)}
@@ -387,14 +394,14 @@ const FRUITS=['#e63946','#f4a261','#8e5bd6','#7bd389','#ffd166'];
 const SPR={};for(const k of['happy','cry']){const im=new Image();im.src='mascot-'+k+'.png';SPR[k]=im}
 const sprOK=k=>SPR[k].complete&&SPR[k].naturalWidth>0;
 const FRT=new Image();FRT.src='fruits.png';const BOMB=new Image();BOMB.src='bomb.png';
-const SURF={};for(const k of['rider','thumb']){const im=new Image();im.src='surf-'+k+'.png';SURF[k]=im}
+const SURF={};for(const k of['rider','gate','thumb']){const im=new Image();im.src='surf-'+k+'.png';SURF[k]=im}
 const imgOK=im=>im.complete&&im.naturalWidth>0;
 const EAT={};for(const k of['happy','shock']){const im=new Image();im.src='eat-'+k+'.png';EAT[k]=im}
 const JUNK=new Image();JUNK.src='junk.png';const PROT=new Image();PROT.src='protein.png';
 function eatSize(){const h=Math.min(H*.186,76);return{h,w:h*322/300}}
 
 const HOLD={};for(const k of['lift','shock']){const im=new Image();im.src='hold-'+k+'.png';HOLD[k]=im}
-function riderSize(){const h=Math.min(H*.28,113);return{h,w:h*280/400}}
+function riderSize(){const h=Math.min(H*.28,113);return{h,w:h*344/400}}
 function mascotSize(){const h=Math.min(H*.31,127);return{h,w:h*520/380}}
 const GAMES={
  fruit:{
@@ -446,11 +453,11 @@ const GAMES={
    if(S.shock>0)txt('แหวะ!',S.px,y-6,26,'#ff7a6b')}
  },
  surf:{
-  init(){S.wave=0;S.combo=1;S.wob=0;S.drops=[]},
-  step(dt,p){follow(dt);const sp=H*(.42+.35*p),R=riderSize(),py=H-R.h*.62;S.wave+=sp*dt;S.wob=Math.max(0,S.wob-dt);S.spawn-=dt;
+  init(){S.wave=0;S.combo=1;S.wob=0;S.cheer=0;S.drops=[]},
+  step(dt,p){follow(dt);const sp=H*(.42+.35*p),R=riderSize(),py=H-R.h*.62;S.wave+=sp*dt;S.wob=Math.max(0,S.wob-dt);S.cheer=Math.max(0,S.cheer-dt);S.spawn-=dt;
    if(S.spawn<=0){S.spawn=1.3-.5*p;const last=S.items.length?S.items[S.items.length-1].x:W/2;const x=clamp(last+rnd(-W*.35,W*.35),80,W-80);S.items.push({x,y:-20,w:Math.max(90,160-70*p)})}
    for(const g of S.items){g.y+=sp*dt;
-    if(!g.done&&g.y>=py){g.done=true;if(Math.abs(S.px-g.x)<g.w/2){const s=10*S.combo;S.score+=s;S.combo=Math.min(10,S.combo+1);beep(500+S.combo*40);pop(g.x,py-R.h*.5,'+'+s,'#ffd166')}
+    if(!g.done&&g.y>=py){g.done=true;if(Math.abs(S.px-g.x)<g.w/2){const s=10*S.combo;S.score+=s;S.cheer=.7;S.wob=0;S.combo=Math.min(10,S.combo+1);beep(500+S.combo*40);pop(g.x,py-R.h*.5,'+'+s,'#ffd166')}
      else{S.combo=1;S.wob=.9;beep(160,.25,'triangle');pop(S.px,py-R.h*.55,'พลาด','#e5533d');
       for(let k=0;k<18;k++){const a=rnd(0,Math.PI*2),v=rnd(70,200);S.drops.push({x:S.px+rnd(-15,15),y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:rnd(.45,.85),r:rnd(3,7)})}}}}
    for(const d of S.drops){d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=320*dt;d.l-=dt}S.drops=S.drops.filter(d=>d.l>0);
@@ -461,8 +468,7 @@ const GAMES={
     if(!q.done){cx.strokeStyle='#ffffff66';cx.setLineDash([6,8]);cx.beginPath();cx.moveTo(q.x-q.w/2,q.y);cx.lineTo(q.x+q.w/2,q.y);cx.stroke();cx.setLineDash([])}}
    const R=riderSize(),x=S.px,y=H-R.h/2-6;let rot=S.v*.3;if(S.wob>0)rot+=Math.sin(S.wob*22)*.5*S.wob;
    cx.save();cx.translate(x,y);cx.fillStyle='#ffffff40';cx.beginPath();cx.ellipse(0,R.h*.44,R.w*.2,R.h*.09,0,0,7);cx.fill();cx.rotate(rot);
-   if(imgOK(SURF.rider))cx.drawImage(SURF.rider,-R.w/2,-R.h/2,R.w,R.h);
-   else{cx.fillStyle='#3e8fc5';cx.beginPath();cx.ellipse(0,0,R.w*.2,R.h*.48,0,0,7);cx.fill()}
+   {const ri=S.cheer>0&&imgOK(SURF.gate)?SURF.gate:SURF.rider;if(imgOK(ri))cx.drawImage(ri,-R.w/2,-R.h/2,R.w,R.h);else{cx.fillStyle='#3e8fc5';cx.beginPath();cx.ellipse(0,0,R.w*.2,R.h*.48,0,0,7);cx.fill()}}
    cx.restore();
    for(const d of S.drops){cx.globalAlpha=Math.max(0,Math.min(1,d.l/.6));circle(d.x,d.y,d.r,'#ffffff')}cx.globalAlpha=1}
  },
@@ -505,11 +511,11 @@ function loop(now){
 }
 
 const MARK=new Image();MARK.src='mark.png';
-function cdNum(t,x,y,size){cx.font=`800 ${size}px Kanit,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=Math.max(6,size*.14);cx.strokeStyle='#10284a';cx.strokeText(t,x,y);cx.fillStyle='#ffffff';cx.fillText(t,x,y);cx.textBaseline='alphabetic'}
+function cdNum(t,x,y,size){cx.font=`800 ${size}px Prompt,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=Math.max(6,size*.14);cx.strokeStyle='#10284a';cx.strokeText(t,x,y);cx.fillStyle='#ffffff';cx.fillText(t,x,y);cx.textBaseline='alphabetic'}
 function drawCountdown(c){const el=Math.min(1,(c-S.cd)/.38),t=el-1,eob=1+2.70158*t*t*t+1.70158*t*t,pop=.35+.65*eob;
   cx.fillStyle='#eaf4fbf2';cx.fillRect(0,0,W,H);
   if(S.id==='surf'&&imgOK(SURF.thumb)){
-    const th=Math.min(H*.58,240),tw=th*228/360,fs=Math.min(H*.46,200),ny=H*.48;
+    const th=Math.min(H*.58,240),tw=th*SURF.thumb.naturalWidth/SURF.thumb.naturalHeight,fs=Math.min(H*.46,200),ny=H*.48;
     cx.save();cx.translate(W/2+fs*.2,ny+th*.04);cx.drawImage(SURF.thumb,-tw*.42,-th/2,tw,th);cx.restore();
     cx.save();cx.translate(W/2-fs*.12,ny);cx.scale(pop,pop);cdNum(String(c),0,0,fs);cx.restore();
   }else{
